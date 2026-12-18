@@ -97,3 +97,16 @@ test('every bundled puzzle displays exactly one A, B, and C in every orientation
         }
     }
 });
+
+test('every month folder has at least 20 unique puzzles', () => {
+    const seen = new Set();
+    for (let month = 1; month <= 12; month++) {
+        const files = getSGFFiles(month);
+        assert.ok(files.length >= 20, `month ${month} has only ${files.length} puzzles`);
+        for (const file of files) {
+            const content = fs.readFileSync(file.path, 'utf8');
+            assert.ok(!seen.has(content), `duplicate puzzle content in month ${month}: ${file.name}`);
+            seen.add(content);
+        }
+    }
+});
